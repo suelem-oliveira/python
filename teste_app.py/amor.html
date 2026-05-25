@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Aline Estevo 💌</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background-color: #ffe6e6;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #d63384;
+      margin-top: 60px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 15px;
+      margin-top: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+    }
+
+    #sim {
+      background-color: #2a8d56;
+      color: white;
+    }
+
+    #nao {
+      background-color: hwb(0 9% 23%);
+      position: absolute;
+      left: 50%;
+      top: 70%;
+    }
+
+    .coracao {
+      position: absolute;
+      top: -20px;
+      color: red;
+      font-size: 20px;
+      animation: cair linear infinite;
+    }
+
+    @keyframes cair {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="pergunta">Quer casar comigo? 💖</h1>
+
+  <img src="foto2.jpeg">
+
+  <!-- BOTÕES -->
+  <div>
+    <button id="sim" onclick="clicarSim()">Sim 💖</button>
+    <button id="nao" onmouseover="fugir()">Não 😢</button>
+  </div>
+
+  <script>
+    function clicarSim() {
+      document.getElementById("pergunta").innerText =
+        "Eu sabia!!! 😍💖 Te amo muito ❤️";
+      document.getElementById("nao").style.display = "none";
+    }
+
+    function fugir() {
+      const botao = document.getElementById("nao");
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+      botao.style.left = x + "px";
+      botao.style.top = y + "px";
+    }
+
+    function criarCoracao() {
+      const coracao = document.createElement("div");
+      coracao.classList.add("coracao");
+      coracao.innerText = "❤️";
+
+      coracao.style.left = Math.random() * window.innerWidth + "px";
+      coracao.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(coracao);
+
+      setTimeout(() => {
+        coracao.remove();
+      }, 5000);
+    }
+
+    setInterval(criarCoracao, 300);
+  </script>
+
+</body>
+</html>
